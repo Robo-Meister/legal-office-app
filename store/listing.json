@@ -1,0 +1,52 @@
+{
+  "slug": "legal-office-app",
+  "name": "Legal Office App",
+  "type": "app",
+  "solutionTags": [
+    "solution:legal-office"
+  ],
+  "tags": [
+    "legal",
+    "legal-office",
+    "matter-management",
+    "workflow",
+    "documents",
+    "deadlines",
+    "review-gates",
+    "ai-controlled"
+  ],
+  "shortDescription": "Base app for regulation-aware legal-office matter operations, documents, deadlines, review gates, and controlled workflow handoffs.",
+  "longDescription": "Legal Office App is the dependency anchor for Legal Matter Packs. It defines the shared matter workspace, client context, document categories, task and deadline workflow, client request workflow, review gates, and controlled AI boundaries used by legal-office operations teams. It supports attorney and legal-operations review without providing legal advice or autonomous legal decisions.",
+  "includedControls": [
+    "base_matter_structure",
+    "base_legal_case_matter_view_links",
+    "base_document_categories",
+    "base_task_deadline_workflow",
+    "base_client_request_workflow",
+    "base_review_gate_concept",
+    "base_ai_boundary_policy",
+    "human_review_required_before_external_use",
+    "trust_account_and_court_filing_handoff_only"
+  ],
+  "requires": [
+    "Documents",
+    "BPM",
+    "CRM",
+    "Calendar",
+    "Legal"
+  ],
+  "optionalDependencies": [
+    "Communication",
+    "ai-module",
+    "Risk",
+    "Finance",
+    "Accounting",
+    "HR"
+  ],
+  "pricing": {
+    "model": "included_with_legal_office_workspace_offer",
+    "publicPrice": null,
+    "currency": "USD"
+  },
+  "maturity": "pilot_ready"
+}

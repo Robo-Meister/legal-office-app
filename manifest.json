@@ -1,0 +1,85 @@
+{
+  "packageName": "legal-office-app",
+  "displayName": "Legal Office App",
+  "version": "0.1.0",
+  "scope": "solution_app",
+  "description": "Base Legal Office app package for matter operations, clients, documents, tasks, deadlines, review gates, and controlled workflow boundaries.",
+  "dependsOn": [],
+  "optionalDependencies": [
+    "Communication",
+    "ai-module",
+    "Risk",
+    "Finance",
+    "Accounting",
+    "HR"
+  ],
+  "maturity": "pilot_ready",
+  "minimumModuleRequirements": [
+    "documents",
+    "bpm",
+    "crm",
+    "calendar",
+    "legal"
+  ],
+  "exports": {
+    "applicationShell": "app.json",
+    "dependencyMetadata": "dependencies.json",
+    "storeListing": "store/listing.json",
+    "readme": "README.md",
+    "matterStructure": "app.json#matterStructure",
+    "documentCategories": "app.json#documentCategories",
+    "reviewGates": "app.json#reviewGates",
+    "aiBoundaryPolicy": "app.json#aiBoundaryPolicy",
+    "taskDeadlineWorkflow": "app.json#workflows/taskDeadlineWorkflow",
+    "clientRequestWorkflow": "app.json#workflows/clientRequestWorkflow"
+  },
+  "storeMetadata": {
+    "slug": "legal-office-app",
+    "storeTitle": "Legal Office App",
+    "storeSummary": "Base app for regulation-aware legal-office matter operations, document categories, deadlines, client requests, review gates, and controlled workflow handoffs.",
+    "solutionScope": "legal-office",
+    "solutionTags": [
+      "solution:legal-office"
+    ],
+    "subscriptionRelation": "Base dependency anchor for Legal Office and future Legal Matter Packs.",
+    "includedCapabilities": [
+      "base_matter_structure",
+      "base_legal_case_matter_view_links",
+      "base_document_categories",
+      "base_task_deadline_workflow",
+      "base_client_request_workflow",
+      "base_review_gate_concept",
+      "base_ai_boundary_policy"
+    ],
+    "requires": [
+      "Documents",
+      "BPM",
+      "CRM",
+      "Calendar",
+      "Legal"
+    ],
+    "optionalDependencies": [
+      "Communication",
+      "ai-module",
+      "Risk",
+      "Finance",
+      "Accounting",
+      "HR"
+    ],
+    "roadmapTodo": [
+      "wire future Legal Matter Packs to depend on legal-office-app",
+      "align any public Store cards with legal-office guardrails and disclaimer policy",
+      "add install smoke evidence once package import tooling is available for this app"
+    ],
+    "packageDependencies": [],
+    "moduleRequirements": [
+      "documents",
+      "bpm",
+      "crm",
+      "calendar",
+      "legal"
+    ]
+  },
+  "futurePackDependencyAnchor": true,
+  "rolloutStatus": "pilot_ready"
+}

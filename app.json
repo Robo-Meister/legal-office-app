@@ -1,0 +1,207 @@
+{
+  "name": "Legal Office App",
+  "title": "Legal Office App",
+  "version": "0.1.0",
+  "type": "application",
+  "description": "Base application shell for regulation-aware legal matter operations, client context, documents, tasks, deadlines, review gates, and controlled AI usage.",
+  "defaultRoute": "legal_office_matters",
+  "requiresInitialSetup": true,
+  "modules": [
+    "Documents",
+    "BPM",
+    "CRM",
+    "Calendar",
+    "Legal"
+  ],
+  "optionalModules": [
+    "Communication",
+    "ai-module",
+    "Risk",
+    "Finance",
+    "Accounting",
+    "HR"
+  ],
+  "plans": [
+    "PRO",
+    "BUSINESS"
+  ],
+  "color": "slate",
+  "icon": "fa-scale-balanced",
+  "available": true,
+  "url": "/solution/legal-office",
+  "positioning": {
+    "moduleApplicationBoundary": "The Legal module owns matter operations. This app combines Legal with Documents, BPM, CRM, and Calendar so legal-office teams can run controlled workflows around matters without treating automation output as legal advice.",
+    "primaryScenario": "New inquiry → matter workspace draft → client and party context → documents → tasks and deadlines → review gate → controlled handoff",
+    "scopeBoundaries": [
+      "Not legal advice",
+      "Not autonomous legal decision-making",
+      "Not certification or final legal determination",
+      "No live trust-account movement without separately certified finance controls",
+      "No live court e-filing without separately certified provider and attorney review"
+    ]
+  },
+  "matterStructure": {
+    "entityType": "legal_matter",
+    "baseFields": [
+      "matter_id",
+      "matter_name",
+      "matter_type",
+      "jurisdiction",
+      "client_contact_id",
+      "responsible_attorney",
+      "legal_operations_owner",
+      "status",
+      "risk_level",
+      "review_gate_status",
+      "opened_at",
+      "target_close_at"
+    ],
+    "statuses": [
+      "intake",
+      "conflict_review",
+      "engagement_review",
+      "active",
+      "deadline_review",
+      "client_waiting",
+      "ready_for_attorney_review",
+      "closing",
+      "archived"
+    ]
+  },
+  "documentCategories": [
+    "intake",
+    "engagement",
+    "client_evidence",
+    "correspondence",
+    "drafts",
+    "filed_or_served_documents",
+    "billing_handoff",
+    "closing_archive"
+  ],
+  "reviewGates": [
+    {
+      "code": "conflict_and_engagement_gate",
+      "label": "Conflict and engagement review",
+      "requiredBefore": "active_matter_status"
+    },
+    {
+      "code": "deadline_verification_gate",
+      "label": "Deadline verification review",
+      "requiredBefore": "external_deadline_reliance"
+    },
+    {
+      "code": "document_external_use_gate",
+      "label": "Document external-use review",
+      "requiredBefore": "client_or_third_party_delivery"
+    },
+    {
+      "code": "closing_archive_gate",
+      "label": "Closing and archive review",
+      "requiredBefore": "archive_status"
+    }
+  ],
+  "aiBoundaryPolicy": {
+    "mode": "controlled_assistive",
+    "allowedUses": [
+      "summarize_uploaded_materials_for_review",
+      "draft_task_checklists",
+      "suggest_missing_information_requests",
+      "prepare_non-final_status_summaries"
+    ],
+    "blockedUses": [
+      "provide_legal_advice",
+      "make_final_legal_decisions",
+      "file_court_documents_autonomously",
+      "move_trust_funds",
+      "send_external_legal_position_without_review"
+    ],
+    "humanReviewRequired": true
+  },
+  "routes": {
+    "legal_office_matters": {
+      "path": "/legal_case",
+      "scope": "legal_office",
+      "entityType": "legal_matter",
+      "view": "matter_list",
+      "sourceRoute": "app_legal_case_index"
+    },
+    "legal_office_matter_intake": {
+      "path": "/legal_case/new",
+      "scope": "legal_office",
+      "entityType": "legal_matter",
+      "view": "workflow_start",
+      "sourceRoute": "app_legal_case_new",
+      "workflowTemplate": "legal-office-matter-intake-v1"
+    },
+    "legal_office_clients": {
+      "path": "/client/all?context=legal-office",
+      "scope": "crm",
+      "entityType": "client_contact",
+      "view": "client_context",
+      "sourceRoute": "app_client_index"
+    },
+    "legal_office_documents": {
+      "path": "/document/?context=legal-office",
+      "scope": "documents",
+      "entityType": "legal_document",
+      "view": "document_repository",
+      "sourceRoute": "app_document_index"
+    },
+    "legal_office_tasks_deadlines": {
+      "path": "/calendar/?context=legal-office",
+      "scope": "calendar",
+      "entityType": "legal_deadline",
+      "view": "deadline_queue",
+      "sourceRoute": "app_calendar_index"
+    },
+    "legal_office_client_requests": {
+      "path": "/document/?context=legal-office-client-request",
+      "scope": "documents",
+      "entityType": "client_request",
+      "view": "request_queue",
+      "sourceRoute": "app_document_index",
+      "workflowTemplate": "legal-office-client-portal-document-request-usa-v1"
+    },
+    "legal_office_review_gates": {
+      "path": "/legal_case?panel=review-gates",
+      "scope": "legal_office",
+      "entityType": "review_gate",
+      "view": "review_queue",
+      "sourceRoute": "app_legal_case_index"
+    },
+    "legal_office_communication_history": {
+      "path": "/client/all?context=legal-office-communications",
+      "scope": "crm",
+      "entityType": "communication_history",
+      "view": "history",
+      "sourceRoute": "app_client_index",
+      "optional": true
+    }
+  },
+  "workflows": {
+    "taskDeadlineWorkflow": {
+      "code": "legal-office-task-deadline-base-v1",
+      "trigger": "matter_created_or_deadline_identified",
+      "controlPoint": "deadline_verification_gate",
+      "humanReviewPoint": "responsible_attorney_or_legal_operations_owner",
+      "output": "reviewed_task_and_deadline_queue"
+    },
+    "clientRequestWorkflow": {
+      "code": "legal-office-client-request-base-v1",
+      "trigger": "missing_client_information_or_document",
+      "controlPoint": "request_scope_review",
+      "humanReviewPoint": "legal_operations_owner",
+      "output": "reviewed_client_request_packet"
+    }
+  },
+  "menu": {
+    "Matters": "legal_office_matters",
+    "Intake": "legal_office_matter_intake",
+    "Clients": "legal_office_clients",
+    "Documents": "legal_office_documents",
+    "Tasks & deadlines": "legal_office_tasks_deadlines",
+    "Client requests": "legal_office_client_requests",
+    "Review gates": "legal_office_review_gates",
+    "Communication history": "legal_office_communication_history"
+  }
+}

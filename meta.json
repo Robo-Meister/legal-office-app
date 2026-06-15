@@ -1,0 +1,79 @@
+{
+  "channel": "apps",
+  "id": "legal-office-app",
+  "key": "legal-office-app",
+  "name": "legal-office-app",
+  "title": "Legal Office App",
+  "version": "0.1.0",
+  "type": "app",
+  "entry": "app.json",
+  "description": "Base Legal Office application for matter operations, client context, documents, tasks, deadlines, communication history, review gates, and controlled AI usage.",
+  "modules": [
+    "Documents",
+    "BPM",
+    "CRM",
+    "Calendar",
+    "Legal"
+  ],
+  "applications": [
+    "Legal Office App"
+  ],
+  "plan_tiers": [
+    "PRO",
+    "BUSINESS"
+  ],
+  "available": true,
+  "maturity": "pilot_ready",
+  "tags": [
+    "legal",
+    "legal-office",
+    "matter-management",
+    "workflow",
+    "documents",
+    "deadlines",
+    "review-gates",
+    "ai-controlled"
+  ],
+  "solutionTags": [
+    "solution:legal-office"
+  ],
+  "dependencies": [],
+  "optionalDependencies": [
+    "Communication",
+    "ai-module",
+    "Risk",
+    "Finance",
+    "Accounting",
+    "HR"
+  ],
+  "files": [
+    "meta.json",
+    "manifest.json",
+    "app.json",
+    "dependencies.json",
+    "store/listing.json",
+    "README.md"
+  ],
+  "on_install": {
+    "open_application": "app.json",
+    "load_dependencies": "dependencies.json",
+    "show_store_listing": "store/listing.json"
+  },
+  "modules_required": [
+    "documents",
+    "bpm",
+    "crm",
+    "calendar",
+    "legal"
+  ],
+  "prerequisites": {
+    "dependencies": [],
+    "modules": [
+      "documents",
+      "bpm",
+      "crm",
+      "calendar",
+      "legal"
+    ]
+  }
+}

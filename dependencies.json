@@ -1,0 +1,66 @@
+{
+  "slug": "legal-office-app",
+  "version": "0.1.0",
+  "requires": [
+    {
+      "module": "Documents",
+      "purpose": "Matter document repository, category model, evidence attachments, and template custody."
+    },
+    {
+      "module": "BPM",
+      "purpose": "Controlled workflow orchestration for matter intake, task/deadline queues, and review gates."
+    },
+    {
+      "module": "CRM",
+      "purpose": "Client, contact, organization, and communication-context records for legal matters."
+    },
+    {
+      "module": "Calendar",
+      "purpose": "Deadline, reminder, appointment, and review scheduling surfaces."
+    },
+    {
+      "module": "Legal",
+      "purpose": "Matter workspace, legal review status, party context, and legal operations views."
+    }
+  ],
+  "optionalDependencies": [
+    {
+      "module": "Communication",
+      "purpose": "Email/message history and client request notifications when configured."
+    },
+    {
+      "module": "ai-module",
+      "purpose": "Controlled drafting, summarization, and triage assistance with human review before use."
+    },
+    {
+      "module": "Risk",
+      "purpose": "Conflict, privilege, deadline, and operational risk flags."
+    },
+    {
+      "module": "Finance",
+      "purpose": "Billing handoff context, WIP markers, and non-trust operational finance views."
+    },
+    {
+      "module": "Accounting",
+      "purpose": "Accounting handoff context when the office uses Robo accounting modules."
+    },
+    {
+      "module": "HR",
+      "purpose": "Staff assignment, reviewer capacity, and training/certification handoff context."
+    }
+  ],
+  "futurePackDependencyAnchor": true,
+  "dependencyPolicy": {
+    "futureLegalMatterPacksShouldDependOn": "legal-office-app",
+    "matterPacksMustNotBypassReviewGates": true,
+    "matterPacksMustInheritAiBoundaryPolicy": true
+  },
+  "packageDependencies": [],
+  "moduleRequirements": [
+    "documents",
+    "bpm",
+    "crm",
+    "calendar",
+    "legal"
+  ]
+}
