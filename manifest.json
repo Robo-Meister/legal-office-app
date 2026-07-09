@@ -82,7 +82,7 @@
   },
   "futurePackDependencyAnchor": true,
   "rolloutStatus": "pilot_ready",
-    "jurisdiction": {
+  "jurisdiction": {
     "scope": "global",
     "country": null,
     "notes": "Generic Legal Office app metadata extended for eligibility gate support. Jurisdiction-specific packs must add country/state review before self-service checkout."
@@ -140,7 +140,21 @@
     "config/robo_connector/legal_office_disclaimer_policy.v1.json",
     "config/robo_connector/legal_office_trust_account_guardrails.v1.json",
     "config/robo_connector/legal_office_efiling_connector_guardrails.v1.json",
-    "solution/legal-office/README.md"
+    "solution/legal-office/README.md",
+    "config/robo_connector/legal_office_package_readiness_ladder.v1.json"
   ],
-  "review_status": "seed"
+  "review_status": "seed",
+  "readiness_stage": "pilot_certified",
+  "marketplace_status": "controlled_pilot",
+  "public_marketplace_allowed": true,
+  "self_service_allowed": false,
+  "readiness_ladder_ref": "config/robo_connector/legal_office_package_readiness_ladder.v1.json",
+  "legalRiskBoundaries": {
+    "legalAdviceBoundary": "Operations automation only; pack output is not legal advice and must not be presented as attorney-client guidance.",
+    "attorneyReviewRequired": true,
+    "jurisdictionReviewRequired": true,
+    "trustAccountMovementDisabled": true,
+    "courtFilingDisabledUnlessCertified": true,
+    "clientDataPrivacyBoundary": "Use synthetic/demo data for demos and keep client data inside configured workspace, organisation, portal, and document-permission controls."
+  }
 }

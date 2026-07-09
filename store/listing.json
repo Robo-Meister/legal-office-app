@@ -48,5 +48,19 @@
     "publicPrice": null,
     "currency": "USD"
   },
-  "maturity": "pilot_ready"
+  "maturity": "pilot_ready",
+  "legalRiskBoundaries": {
+    "legalAdviceBoundary": "Operations automation only; pack output is not legal advice and must not be presented as attorney-client guidance.",
+    "attorneyReviewRequired": true,
+    "jurisdictionReviewRequired": true,
+    "trustAccountMovementDisabled": true,
+    "courtFilingDisabledUnlessCertified": true,
+    "clientDataPrivacyBoundary": "Use synthetic/demo data for demos and keep client data inside configured workspace, organisation, portal, and document-permission controls."
+  },
+  "riskBoundarySummary": [
+    "Not legal advice; attorney/legal-ops review required before external use.",
+    "Jurisdiction-specific claims require review metadata before activation.",
+    "Live trust-account movement and court filing remain disabled unless separately certified.",
+    "Client data privacy stays within configured workspace, organisation, portal, and document controls."
+  ]
 }
